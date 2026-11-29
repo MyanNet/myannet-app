@@ -52,6 +52,7 @@ export function ListingCard({ l, color }: { l: store.Listing; color: string }) {
         ))}
       </div>
       {(l.description || "").includes("📌 Shared by MyanNet") && <div style={{ marginTop: 8, fontSize: 11, color: "#888" }}>
+        {l.source_url && /^https:\/\//.test(l.source_url) && <><a href={l.source_url} target="_blank" rel="noopener noreferrer nofollow" style={{ color: THEME.green, fontWeight: 700 }}>{lang === "mm" ? "🔗 မူရင်းပို့စ် ကြည့်ရန်" : "🔗 View original post"}</a>{" · "}</>}
         {lang === "mm" ? "သင့်ပို့စ် ဖြစ်ပါသလား? " : "Is this your post? "}
         <a href={`mailto:hello@myannet.app?subject=${encodeURIComponent("Update or remove: " + l.title)}`} style={{ color: THEME.green, fontWeight: 700 }}>{lang === "mm" ? "ပြင်ရန် / ဖျက်ရန် ဆက်သွယ်ပါ" : "Ask us to update or remove it"}</a>
       </div>}

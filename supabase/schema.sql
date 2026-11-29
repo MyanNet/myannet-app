@@ -328,3 +328,6 @@ begin
 end $$;
 revoke all on function public.admin_stats(int) from public, anon;
 grant execute on function public.admin_stats(int) to authenticated;
+
+-- Nov 29, 2026: link to the original public post for listings shared by MyanNet Admin
+alter table listings add column if not exists source_url text check (source_url is null or source_url ~ '^https://');

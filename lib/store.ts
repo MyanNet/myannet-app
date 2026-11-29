@@ -9,6 +9,7 @@ export type Listing = {
   id: string; pillar: string; kind: string; title: string; description: string;
   country: string; city: string; price?: string | null; contact: Contact;
   user_id: string; author_name: string; status: string; created_at: string;
+  source_url?: string | null;
 };
 export type Review = {
   id: string; listing_id: string; user_id: string; author_name: string;
