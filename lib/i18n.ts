@@ -23,7 +23,7 @@ export const S = {
     whatShare: "What do you want to share?", whatShareSub: "Posting is free. Your contact buttons appear on your post.",
     types: {
       biz: ["🏪", "My business or shop"], ad: ["📣", "An ad or promotion"], card: ["📇", "My contact card"],
-      jobs: ["💼", "A job opening or I need work"], rent: ["🏠", "A room or house"],
+      jobs: ["💼", "A job opening or I need work"], rent: ["🏠", "Room/house to rent or sublet, or one I need"],
       services: ["🛠️", "A service I offer (tax, law, notary, paperwork…)"], events: ["🎉", "A community event"], cargo: ["✈️", "Hand-carry offer or request"], goods: ["🛍️", "Item to buy or sell"],
     } as Record<string, [string, string]>,
     kindOffer: "Offering", kindSeek: "Looking for",
@@ -65,7 +65,7 @@ export const S = {
     whatShare: "ဘာကို မျှဝေချင်ပါသလဲ?", whatShareSub: "အခမဲ့ တင်နိုင်ပါသည်။ သင့်ဆက်သွယ်ရန် ခလုတ်များ ပို့စ်တွင် ပေါ်ပါမည်။",
     types: {
       biz: ["🏪", "ကျွန်ုပ်၏ လုပ်ငန်း / ဆိုင်"], ad: ["📣", "ကြော်ငြာ / ပရိုမိုးရှင်း"], card: ["📇", "ဆက်သွယ်ရန်ကတ်"],
-      jobs: ["💼", "အလုပ်ခေါ်ခြင်း / အလုပ်ရှာခြင်း"], rent: ["🏠", "အခန်း / အိမ်"],
+      jobs: ["💼", "အလုပ်ခေါ်ခြင်း / အလုပ်ရှာခြင်း"], rent: ["🏠", "အခန်း/အိမ် ငှားရန်၊ လွှဲငှားရန် သို့မဟုတ် ရှာနေသည်"],
       services: ["🛠️", "ဝန်ဆောင်မှု (အခွန်၊ ဥပဒေ၊ နိုတာရီ၊ စာရွက်စာတမ်း…)"], events: ["🎉", "အသိုင်းအဝိုင်း ပွဲ / အစီအစဉ်"], cargo: ["✈️", "ပစ္စည်းသယ်ပေးခြင်း / တောင်းဆိုခြင်း"], goods: ["🛍️", "ဝယ်/ရောင်း ပစ္စည်း"],
     } as Record<string, [string, string]>,
     kindOffer: "ပေးဆောင်သည်", kindSeek: "ရှာဖွေနေသည်",
