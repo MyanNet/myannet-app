@@ -23,7 +23,7 @@ export default function Latest({ onOpen }: { onOpen: (tab: string) => void }) {
   const [newCount, setNewCount] = useState(0);
   useEffect(() => {
     Promise.all([store.fetchListings().catch(() => []), store.fetchTopics().catch(() => [])]).then(([l, t]) => {
-      setItems(l.slice(0, 8)); setTopics(t.slice(0, 3)); setEvents(l.filter((x) => x.pillar === "events").slice(0, 3));
+      setItems(l.slice(0, 10)); setTopics(t.slice(0, 3)); setEvents(l.filter((x) => x.pillar === "events").slice(0, 3));
       setNewCount(l.filter((x) => isNew(x.created_at)).length + t.filter((x) => isNew(x.created_at)).length);
     });
   }, [version]);
