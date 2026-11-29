@@ -185,16 +185,12 @@ export default function App(){
             {["en","mm"].map(l=><button key={l} onClick={()=>setLang(l)} style={{background:lang===l?THEME.green:"transparent",color:lang===l?"#fff":THEME.green,border:"none",borderRadius:18,padding:"4px 10px",fontWeight:800,cursor:"pointer",fontSize:12}}>{l==="en"?"EN":"မြန်မာ"}</button>)}
           </div>
           <div className="mn-pillars" style={{display:"flex",gap:3}}>
-          {PILLARS.map((p,i)=>(
+          {PILLARS.map((p,i)=>p==="events"?null:(
             <button key={p} onClick={()=>{setTab(p);setFilter("all");}} style={{background:tab===p?THEME.greenSoft:"transparent",color:THEME.greenText,border:"none",borderRadius:14,padding:"4px 8px",cursor:"pointer",fontWeight:700,fontSize:11,display:"flex",flexDirection:"column",alignItems:"center",gap:1}}>
               <span style={{fontSize:15}}>{t.pillarIcons[i]}</span>
               <span style={{fontSize:8,opacity:.85}}>{t.pillars[i].split("/")[0].trim()}</span>
             </button>
           ))}
-            <button onClick={()=>setTab("zayat")} style={{background:tab==="zayat"?"#f5e9dc":"transparent",color:"#8d5a2b",border:"none",borderRadius:14,padding:"4px 8px",cursor:"pointer",fontWeight:700,fontSize:11,display:"flex",flexDirection:"column",alignItems:"center",gap:1}}>
-              <span style={{fontSize:15}}>💬</span>
-              <span style={{fontSize:8,opacity:.85}}>{lang==="mm"?"ဟစ်တိုင်":"Podium"}</span>
-            </button>
           </div>
           {user?(
             <div style={{position:"relative"}}>
@@ -240,16 +236,12 @@ export default function App(){
         <div id="mn-pillars-home" style={{maxWidth:1100,margin:"-30px auto 0",padding:"0 14px 18px"}}>
           {/* Section shortcuts: one compact row */}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:8,marginBottom:10}}>
-            {PILLARS.map((p,i)=>(
+            {PILLARS.map((p,i)=>p==="events"?null:(
               <div key={p} onClick={()=>{setTab(p);setFilter("all");}} title={t.pillarDesc[i]} style={{background:"#fff",borderRadius:12,padding:"8px 10px",cursor:"pointer",boxShadow:"0 3px 10px rgba(0,0,0,0.07)",borderBottom:`3px solid ${COLORS[p]}`,display:"flex",alignItems:"center",gap:8}}>
                 <span style={{fontSize:22}}>{t.pillarIcons[i]}</span>
                 <span style={{fontWeight:800,fontSize:12,color:COLORS[p],lineHeight:1.2}}>{t.pillars[i]}</span>
               </div>
             ))}
-            <div onClick={()=>setTab("zayat")} style={{background:"#fff",borderRadius:12,padding:"8px 10px",cursor:"pointer",boxShadow:"0 3px 10px rgba(0,0,0,0.07)",borderBottom:"3px solid #8d5a2b",display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontSize:22}}>💬</span>
-              <span style={{fontWeight:800,fontSize:12,color:"#8d5a2b",lineHeight:1.2}}>{lang==="mm"?"ဟစ်တိုင် (ဆွေးနွေးရာ)":"Podium (discussion)"}</span>
-            </div>
           </div>
           <div id="mn-latest"><Latest onOpen={p=>{setTab(p);setFilter("all");window.scrollTo(0,0);}}/></div>
           <div style={{textAlign:"center",fontSize:12,color:"#6b7a6c",marginTop:8}}>
@@ -413,9 +405,9 @@ export default function App(){
             </div>
           </div>
           <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:16,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}}>
-            <div style={{fontSize:11,color:"rgba(255,255,255,0.3)"}}>© 2026 MyanNet · www.myannet.app · All rights reserved</div>
+            <div style={{fontSize:11,color:"rgba(255,255,255,0.3)",maxWidth:640,lineHeight:1.6}}>© 2026 MyanNet · www.myannet.app · {lang==="mm"?"မြန်နက်သည် အခမဲ့ ကြော်ငြာဘုတ်သာ ဖြစ်ပြီး ပို့စ်များကို မစစ်ဆေးပါ၊ ငွေကို မကိုင်တွယ်ပါ။ 📌 ပို့စ်များကို တောင်းဆိုပါက ဖျက်ပေးပါမည်။":"A free notice board: we don't verify listings or handle money. 📌 Shared listings are removed on request."}</div>
             <div style={{display:"flex",gap:14}}>
-              {[[t.privacy,"/privacy"],[t.terms,"/terms"]].map(([l,hr])=><a key={l} href={hr} style={{fontSize:11,color:"rgba(255,255,255,0.45)",textDecoration:"none"}}>{l}</a>)}
+              {[[t.privacy,"/privacy"],[lang==="mm"?"စည်းမျဉ်းနှင့် တာဝန်မခံကြောင်း":"Terms & Disclaimer","/terms"]].map(([l,hr])=><a key={l} href={hr} style={{fontSize:11,color:"rgba(255,255,255,0.45)",textDecoration:"none"}}>{l}</a>)}
             </div>
           </div>
         </div>

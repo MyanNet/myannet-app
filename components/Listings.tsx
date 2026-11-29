@@ -51,6 +51,10 @@ export function ListingCard({ l, color }: { l: store.Listing; color: string }) {
           <a key={label} href={href} target="_blank" rel="noreferrer noopener" style={{ background: bg, color: "#fff", borderRadius: 10, padding: "7px 12px", fontSize: 12, fontWeight: 700, textDecoration: "none" }}>{label}</a>
         ))}
       </div>
+      {(l.description || "").includes("📌 Shared by MyanNet") && <div style={{ marginTop: 8, fontSize: 11, color: "#888" }}>
+        {lang === "mm" ? "သင့်ပို့စ် ဖြစ်ပါသလား? " : "Is this your post? "}
+        <a href={`mailto:hello@myannet.app?subject=${encodeURIComponent("Update or remove: " + l.title)}`} style={{ color: THEME.green, fontWeight: 700 }}>{lang === "mm" ? "ပြင်ရန် / ဖျက်ရန် ဆက်သွယ်ပါ" : "Ask us to update or remove it"}</a>
+      </div>}
       {l.pillar === "services" && <div style={{ marginTop: 10, background: "#fef9c3", color: "#854d0e", borderRadius: 10, padding: "6px 10px", fontSize: 12, fontWeight: 700 }}>
         ⭐ {lang === "mm" ? "ဝန်ဆောင်မှု သုံးပြီးရင် ကြယ်ပေးပြီး သုံးသပ်ချက် ရေးပေးပါ — အခြားသူတွေ အတွက် အထောက်အကူ ဖြစ်ပါတယ်" : "Used this service? Please rate it with stars — it helps others choose"}
       </div>}

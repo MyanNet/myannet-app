@@ -12,16 +12,18 @@ const SEC: Record<string, [string, string, string, string]> = {
   goods: ["🛍️", "Buy / Sell", "ဝယ်/ရောင်း", "#9d174d"], biz: ["🏪", "Buy, Sell & Business", "ဝယ်ရောင်း/လုပ်ငန်း", "#9d174d"],
 };
 const BROWN = "#8d5a2b";
+const GREEN = "#4d7c0f";
 
 export default function Latest({ onOpen }: { onOpen: (tab: string) => void }) {
-  const { lang, version, user, openLogin } = useApp();
+  const { lang, version, user, openLogin, openPost } = useApp();
   const mm = lang === "mm";
   const [items, setItems] = useState<store.Listing[]>([]);
   const [topics, setTopics] = useState<store.Topic[]>([]);
+  const [events, setEvents] = useState<store.Listing[]>([]);
   const [newCount, setNewCount] = useState(0);
   useEffect(() => {
     Promise.all([store.fetchListings().catch(() => []), store.fetchTopics().catch(() => [])]).then(([l, t]) => {
-      setItems(l.slice(0, 8)); setTopics(t.slice(0, 4));
+      setItems(l.slice(0, 8)); setTopics(t.slice(0, 3)); setEvents(l.filter((x) => x.pillar === "events").slice(0, 3));
       setNewCount(l.filter((x) => isNew(x.created_at)).length + t.filter((x) => isNew(x.created_at)).length);
     });
   }, [version]);
@@ -50,18 +52,34 @@ export default function Latest({ onOpen }: { onOpen: (tab: string) => void }) {
           })}
         </div>
       </div>
-      <div style={{ background: "#fff", borderRadius: 14, padding: "12px 14px", boxShadow: "0 3px 12px rgba(0,0,0,0.06)", borderTop: `3px solid ${BROWN}`, display: "flex", flexDirection: "column" }}>
-        <div onClick={() => onOpen("zayat")} style={{ fontWeight: 900, fontSize: 15, color: BROWN, marginBottom: 2, cursor: "pointer" }}>💬 {mm ? "မြန်နက် ဟစ်တိုင်" : "MyanNet Podium"} ›</div>
-        <div style={{ fontSize: 11, color: "#8a7a6a", marginBottom: 8 }}>{mm ? "မေးမြန်း၊ မျှဝေ၊ အချင်းချင်း ကူညီကြပါ" : "Ask, share tips and help each other"}</div>
-        {topics.map((t) => (
-          <div key={t.id} onClick={() => onOpen("zayat")} style={{ padding: "6px 8px", borderRadius: 8, background: "#faf6f0", marginBottom: 5, cursor: "pointer" }}>
-            <div style={{ fontWeight: 700, fontSize: 12.5, color: "#2b1d10", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{isNew(t.created_at) && "🆕 "}{t.title}</div>
-            <div style={{ fontSize: 10.5, color: "#888" }}>💬 {t.reply_count} · {ago(t.last_activity || t.created_at, lang)}</div>
-          </div>
-        ))}
-        <button onClick={() => (user ? onOpen("zayat") : openLogin())} style={{ marginTop: "auto", background: BROWN, color: "#fff", border: "none", borderRadius: 10, padding: "7px", fontWeight: 800, fontSize: 12, cursor: "pointer" }}>
-          {mm ? "+ ခေါင်းစဉ်အသစ် စတင်ရန်" : "+ Start a topic"}
-        </button>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
+        <div style={{ background: "#fff", borderRadius: 14, padding: "12px 14px", boxShadow: "0 3px 12px rgba(0,0,0,0.06)", borderTop: `3px solid ${GREEN}` }}>
+          <div onClick={() => onOpen("events")} style={{ fontWeight: 900, fontSize: 15, color: GREEN, marginBottom: 2, cursor: "pointer" }}>🎉 {mm ? "အသိုင်းအဝိုင်း ပွဲလမ်း" : "Community & Events"} ›</div>
+          <div style={{ fontSize: 11, color: "#6b7a5a", marginBottom: 8 }}>{mm ? "ပွဲတော်၊ ဘုန်းကြီးကျောင်းပွဲ၊ တွေ့ဆုံပွဲ၊ သင်တန်း" : "Festivals, temple events, meetups & classes"}</div>
+          {events.map((e) => (
+            <div key={e.id} onClick={() => onOpen("events")} style={{ padding: "6px 8px", borderRadius: 8, background: "#f7fbef", marginBottom: 5, cursor: "pointer" }}>
+              <div style={{ fontWeight: 700, fontSize: 12.5, color: "#1f2a10", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.title}</div>
+              <div style={{ fontSize: 10.5, color: "#888", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>📍 {[e.city, e.country].filter(Boolean).join(", ")}{e.price ? " · " + e.price : ""}</div>
+            </div>
+          ))}
+          {!events.length && <div style={{ fontSize: 12, color: "#888", marginBottom: 6 }}>{mm ? "ပွဲ မရှိသေးပါ — သင့်ပွဲကို အခမဲ့ တင်ပါ" : "No events yet — share yours free"}</div>}
+          <button onClick={() => (user ? openPost("events") : openLogin())} style={{ width: "100%", background: GREEN, color: "#fff", border: "none", borderRadius: 10, padding: "7px", fontWeight: 800, fontSize: 12, cursor: "pointer" }}>
+            {mm ? "+ ပွဲ တင်ရန်" : "+ Post an event"}
+          </button>
+        </div>
+        <div style={{ background: "#fff", borderRadius: 14, padding: "12px 14px", boxShadow: "0 3px 12px rgba(0,0,0,0.06)", borderTop: `3px solid ${BROWN}`, display: "flex", flexDirection: "column", flex: 1 }}>
+          <div onClick={() => onOpen("zayat")} style={{ fontWeight: 900, fontSize: 15, color: BROWN, marginBottom: 2, cursor: "pointer" }}>💬 {mm ? "မြန်နက် ဟစ်တိုင်" : "MyanNet Podium"} ›</div>
+          <div style={{ fontSize: 11, color: "#8a7a6a", marginBottom: 8 }}>{mm ? "မေးမြန်း၊ မျှဝေ၊ အချင်းချင်း ကူညီကြပါ" : "Ask, share tips and help each other"}</div>
+          {topics.map((t) => (
+            <div key={t.id} onClick={() => onOpen("zayat")} style={{ padding: "6px 8px", borderRadius: 8, background: "#faf6f0", marginBottom: 5, cursor: "pointer" }}>
+              <div style={{ fontWeight: 700, fontSize: 12.5, color: "#2b1d10", overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{isNew(t.created_at) && "🆕 "}{t.title}</div>
+              <div style={{ fontSize: 10.5, color: "#888" }}>💬 {t.reply_count} · {ago(t.last_activity || t.created_at, lang)}</div>
+            </div>
+          ))}
+          <button onClick={() => (user ? onOpen("zayat") : openLogin())} style={{ marginTop: "auto", background: BROWN, color: "#fff", border: "none", borderRadius: 10, padding: "7px", fontWeight: 800, fontSize: 12, cursor: "pointer" }}>
+            {mm ? "+ ခေါင်းစဉ်အသစ် စတင်ရန်" : "+ Start a topic"}
+          </button>
+        </div>
       </div>
     </div>
   );
