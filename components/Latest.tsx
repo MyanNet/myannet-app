@@ -23,7 +23,7 @@ export default function Latest({ onOpen }: { onOpen: (tab: string) => void }) {
   const [newCount, setNewCount] = useState(0);
   useEffect(() => {
     Promise.all([store.fetchListings().catch(() => []), store.fetchTopics().catch(() => [])]).then(([l, t]) => {
-      setItems(l.slice(0, 10)); setTopics(t.slice(0, 3)); setEvents(l.filter((x) => x.pillar === "events").slice(0, 3));
+      setItems(balanced(l.filter((x) => x.pillar !== "events"), 10, 3)); setTopics(t.slice(0, 3)); setEvents(l.filter((x) => x.pillar === "events").slice(0, 3));
       setNewCount(l.filter((x) => isNew(x.created_at)).length + t.filter((x) => isNew(x.created_at)).length);
     });
   }, [version]);
@@ -83,6 +83,18 @@ export default function Latest({ onOpen }: { onOpen: (tab: string) => void }) {
       </div>
     </div>
   );
+}
+
+// Newest first, but at most `cap` per section so one busy section (e.g. Jobs) can't fill the whole box.
+function balanced<T extends { pillar: string }>(list: T[], n: number, cap: number): T[] {
+  const count: Record<string, number> = {};
+  const picked: T[] = [];
+  const rest: T[] = [];
+  for (const x of list) {
+    if ((count[x.pillar] || 0) < cap) { count[x.pillar] = (count[x.pillar] || 0) + 1; picked.push(x); } else rest.push(x);
+    if (picked.length >= n) break;
+  }
+  return picked.length >= n ? picked : [...picked, ...rest].slice(0, n);
 }
 
 // Eye-catching pill at the top of the home page: "🆕 16 new posts this week".
