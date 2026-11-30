@@ -29,7 +29,7 @@ function contactLinks(c: store.Contact) {
 
 export function ListingCard({ l, color }: { l: store.Listing; color: string }) {
   const { lang } = useApp();
-  const k: [string, string] | undefined = l.pillar === "events" ? ["🎉 Event", "🎉 ပွဲ"] : KIND_LABEL[l.kind];
+  const k: [string, string] | undefined = l.pillar === "events" ? ["🎉 Event", "🎉 ပွဲ"] : l.pillar === "jobs" ? (l.kind === "seek" ? ["Looking for work", "အလုပ်ရှာနေသည်"] : ["Hiring", "အလုပ်ခေါ်နေသည်"]) : KIND_LABEL[l.kind];
   const [more, setMore] = useState(false);
   const long = (l.description || "").length > 280;
   return (
