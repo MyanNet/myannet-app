@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import * as store from "@/lib/store";
 import Stats from "@/components/Stats";
+import DirectoryAdmin from "@/components/DirectoryAdmin";
 import { LIVE } from "@/lib/supabase";
 
 // Admin page: reported listings and reviews, with remove / dismiss buttons.
@@ -21,6 +22,7 @@ export default function Admin() {
       const tm: Record<string, store.Topic | null> = {};
       for (const id of Array.from(new Set(r.map((x) => x.listing_id)))) {
         if (id.startsWith("z-")) tm[id] = await store.getTopic(id.slice(2));
+        else if (id.startsWith("b-")) m[id] = null;
         else m[id] = id.startsWith("s-") ? null : await store.getListing(id);
       }
       setListings(m); setTopics(tm);
@@ -37,6 +39,7 @@ export default function Admin() {
         <a href="/" style={{ color: "#1b5e20", fontWeight: 900, textDecoration: "none" }}>← MyanNet</a>
         <h1 style={{ color: "#1b5e20" }}>Admin</h1>
         {user?.is_admin && <Stats />}
+        {user?.is_admin && <DirectoryAdmin />}
         <h2 style={{ color: "#1b5e20", fontSize: 18 }}>Reports</h2>
         {!LIVE && <p style={{ fontSize: 13, color: "#7a5b00" }}>Demo mode: showing reports made in this browser only.</p>}
         {user === undefined && <p>Loading…</p>}
@@ -51,7 +54,7 @@ export default function Admin() {
           return (
             <div key={r.id} style={box}>
               <div style={{ fontSize: 12, color: "#888" }}>{new Date(r.created_at).toLocaleString()} · {r.review_id ? (isZ ? "Podium reply" : "review") : isZ ? "Podium topic" : "listing"} · {r.listing_id}</div>
-              <div style={{ fontWeight: 800, margin: "4px 0" }}>{isZ ? (tp ? "💬 " + tp.title : "(topic removed)") : l ? l.title : r.listing_id.startsWith("s-") ? "Sample listing" : "(listing removed)"}</div>
+              <div style={{ fontWeight: 800, margin: "4px 0" }}>{isZ ? (tp ? "💬 " + tp.title : "(topic removed)") : l ? l.title : r.listing_id.startsWith("s-") ? "Sample listing" : r.listing_id.startsWith("b-") ? <a href={`/directory/${r.listing_id.slice(2)}`}>Business page (open)</a> : "(listing removed)"}</div>
               {tp && <div style={{ fontSize: 13, color: "#555", marginBottom: 6 }}>by {tp.author_name} · {tp.body.slice(0, 160)}</div>}
               {l && <div style={{ fontSize: 13, color: "#555", marginBottom: 6 }}>by {l.author_name} · {l.description.slice(0, 160)}</div>}
               <div style={{ fontSize: 13, background: "#fdecea", borderRadius: 8, padding: 8, marginBottom: 8 }}>Reason: {r.reason || "(none given)"}</div>

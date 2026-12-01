@@ -107,6 +107,7 @@ const ViberBtn=({label})=><button style={{width:"100%",background:"#25d366",colo
 
 export default function App(){
   const [lang,setLang]=useState("en");
+  useEffect(()=>{try{const l=localStorage.getItem("mn_lang");if(l==="mm"||l==="en")setLang(l);}catch{}},[]);
   const [tab,setTab]=useState("home");
   const [filter,setFilter]=useState("all");
   const [modal,setModal]=useState(null);
@@ -182,7 +183,7 @@ export default function App(){
         </div>
         <div className="mn-right" style={{display:"flex",gap:3,alignItems:"center"}}>
           <div className="mn-lang" style={{display:"flex",background:"#eef4ee",borderRadius:20,padding:2,marginRight:4}}>
-            {["en","mm"].map(l=><button key={l} onClick={()=>setLang(l)} style={{background:lang===l?THEME.green:"transparent",color:lang===l?"#fff":THEME.green,border:"none",borderRadius:18,padding:"4px 10px",fontWeight:800,cursor:"pointer",fontSize:12}}>{l==="en"?"EN":"မြန်မာ"}</button>)}
+            {["en","mm"].map(l=><button key={l} onClick={()=>{setLang(l);try{localStorage.setItem("mn_lang",l);}catch{}}} style={{background:lang===l?THEME.green:"transparent",color:lang===l?"#fff":THEME.green,border:"none",borderRadius:18,padding:"4px 10px",fontWeight:800,cursor:"pointer",fontSize:12}}>{l==="en"?"EN":"မြန်မာ"}</button>)}
           </div>
           <div className="mn-pillars" style={{display:"flex",gap:3}}>
           {PILLARS.map((p,i)=>p==="events"?null:(
@@ -191,6 +192,10 @@ export default function App(){
               <span style={{fontSize:8,opacity:.85}}>{t.pillars[i].split("/")[0].trim()}</span>
             </button>
           ))}
+            <a href="/directory" style={{background:"#fce7f3",color:"#9d174d",borderRadius:14,padding:"4px 8px",fontWeight:700,fontSize:11,display:"flex",flexDirection:"column",alignItems:"center",gap:1,textDecoration:"none"}}>
+              <span style={{fontSize:15}}>🏪</span>
+              <span style={{fontSize:8,opacity:.85}}>{lang==="mm"?"လုပ်ငန်း":"Directory"}</span>
+            </a>
           </div>
           {user?(
             <div style={{position:"relative"}}>
@@ -243,6 +248,14 @@ export default function App(){
               </div>
             ))}
           </div>
+          <a href="/directory" style={{display:"flex",alignItems:"center",gap:12,background:"linear-gradient(135deg,#fdf2f8,#fff7ed)",border:"2px solid #fbcfe8",borderRadius:14,padding:"10px 14px",marginBottom:12,textDecoration:"none"}}>
+            <span style={{fontSize:26}}>🏪</span>
+            <span style={{flex:1}}>
+              <span style={{display:"block",fontWeight:900,fontSize:14,color:"#9d174d"}}>{lang==="mm"?"မြန်မာလုပ်ငန်းလမ်းညွှန် — ရှာပါ၊ အဆင့်သတ်မှတ်ပါ":"Business Directory — find & rate Myanmar businesses"}</span>
+              <span style={{display:"block",fontSize:12,color:"#6b4a57"}}>{lang==="mm"?"စားသောက်ဆိုင်၊ ဆိုင်များ၊ ဝန်ဆောင်မှုများ · သင့်လုပ်ငန်းကို အခမဲ့ထည့်ပါ":"Restaurants, shops & services · Add your business free"}</span>
+            </span>
+            <span style={{fontWeight:900,color:"#9d174d",fontSize:18}}>→</span>
+          </a>
           <div id="mn-latest"><Latest onOpen={p=>{setTab(p);setFilter("all");window.scrollTo(0,0);}}/></div>
           <div style={{textAlign:"center",fontSize:12,color:"#6b7a6c",marginTop:8}}>
             {t.vision} · <a onClick={()=>setEmailModal(true)} style={{color:THEME.red,fontWeight:700,cursor:"pointer"}}>✅ {t.registerInterest}</a> · <a href="https://www.facebook.com/profile.php?id=61595978411240" target="_blank" rel="noreferrer" style={{color:"#1877f2",fontWeight:700}}>👥 {t.joinFb}</a>

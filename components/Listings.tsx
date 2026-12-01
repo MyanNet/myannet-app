@@ -16,7 +16,7 @@ const KIND_LABEL: Record<string, [string, string]> = {
 
 const digits = (v: string) => v.replace(/[^\d+]/g, "");
 const handle = (v: string) => v.trim().replace(/^@/, "");
-function contactLinks(c: store.Contact) {
+export function contactLinks(c: store.Contact) {
   const out: [string, string, string][] = [];
   if (c.facebook) out.push(["Facebook", "#1877f2", /^https?:/.test(c.facebook) ? c.facebook : `https://facebook.com/${handle(c.facebook)}`]);
   if (c.tiktok) out.push(["TikTok", "#000", `https://www.tiktok.com/@${handle(c.tiktok)}`]);
