@@ -5,12 +5,16 @@ export const dynamic = "force-dynamic";
 
 // Small square picture for the daily Facebook post. Facebook shows images under 600px as a compact
 // thumbnail beside the text, instead of a large banner.
-export async function GET() {
+export async function GET(req: Request) {
   const items = await todayListings();
   const counts: Record<string, number> = {};
   for (const i of items) counts[i.pillar] = (counts[i.pillar] || 0) + 1;
   const order = ["jobs", "rent", "services", "biz", "cargo", "events"].filter((p) => counts[p]);
-  const day = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }).toUpperCase();
+  // Use the post's own date (?d=YYYY-MM-DD) so Facebook's later re-fetches don't show tomorrow's date.
+  const d = new URL(req.url).searchParams.get("d") || "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+  const day = (m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)) : new Date())
+    .toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: m ? "UTC" : "America/New_York" }).toUpperCase();
   const n = items.length;
   return new ImageResponse(
     (
